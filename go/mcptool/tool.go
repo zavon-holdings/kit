@@ -99,7 +99,12 @@ var (
 
 // Reserved namespaces a product manifest may not declare tools in: core's
 // own tools live there.
-var reservedNamespaces = map[string]bool{"workflows": true, "core": true, "zavon": true, "mcp": true}
+var reservedNamespaces = map[string]bool{"workflows": true, "core": true, "zavon": true, "mcp": true,
+	// Core's own families' tools (admin M-5, M-5b): the CRM, the
+	// organisation's own invoices, reminders. A product's tool may sit in one
+	// of these FAMILIES (reach.pipeline_value is family crm); only the
+	// namespace is core's.
+	"crm": true, "invoices": true, "reminders": true}
 
 // billingWords are the namespaces and words of what Zavon bills the
 // organisation (§4 rule 2). A tool whose name, family, path or permission

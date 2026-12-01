@@ -1,0 +1,42 @@
+{
+  "about": "A product's tool may sit in one of core's families; only the namespace is core's.",
+  "origin": {
+    "namespaces": [
+      "reach"
+    ],
+    "console_hosts": [
+      "reach.zavonpages.com",
+      "login.zavonpages.com"
+    ]
+  },
+  "tool": {
+    "name": "reach.pipeline_value",
+    "title": "Count Issues",
+    "description": "How many newsletter issues are in a stage. Use it before drafting, to see what is waiting.",
+    "family": "crm",
+    "class": "read",
+    "permission": "reach:deal:read",
+    "path": "/api/mcp/tools/count-issues",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "type": "string",
+          "x-zavon-type": "identifier",
+          "maxLength": 40
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stages": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "valid": true
+}

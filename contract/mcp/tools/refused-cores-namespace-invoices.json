@@ -1,0 +1,43 @@
+{
+  "about": "invoices is a namespace of core's own tools (M-5, M-5b): a manifest may not declare tools in it.",
+  "origin": {
+    "namespaces": [
+      "invoices",
+      "reach"
+    ],
+    "console_hosts": []
+  },
+  "tool": {
+    "name": "invoices.count",
+    "title": "Count Issues",
+    "description": "How many newsletter issues are in a stage. Use it before drafting, to see what is waiting.",
+    "family": "reach.newsletters",
+    "class": "read",
+    "permission": "reach:issue:read",
+    "path": "/api/mcp/tools/count-issues",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "type": "string",
+          "x-zavon-type": "identifier",
+          "maxLength": 40
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "refused": "core's own"
+}
