@@ -448,6 +448,13 @@ A tag `vX.Y.Z` runs the tests and attaches the TypeScript packs to a GitHub
 release. The Go module is versioned by the matching `go/vX.Y.Z` tag. Minor
 versions are additive.
 
+**1.26.1** (Go: `go/mcptool`; tag `go/v1.26.1`): an invoices handoff is
+accepted. It still names `issuer: "organisation"`, but its answer is the
+gateway's `{title, url, why}` link, not an invoice, so the rule that an
+invoices answer carries each invoice's issuer applies to the other classes
+only (1.26.0 refused every invoices handoff). Vectors
+`an-invoices-handoff`, `refused-invoices-handoff-issuer-zavon` (77 in all).
+
 **1.26.0** (Go: `go/mcptool`, new, and `go/wfclient`; TypeScript
 unchanged; contract `contract/mcp/tools`; tag `go/v1.26.0`): MCP tools
 (admin `docs/roadmap/mcp.md` §3 and §8).

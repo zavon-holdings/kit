@@ -1,0 +1,32 @@
+{
+  "about": "An invoices handoff names its issuer and answers the gateway's link, not an invoice, so its answer carries no issuer.",
+  "origin": {
+    "namespaces": [
+      "reach"
+    ],
+    "console_hosts": [
+      "reach.zavonpages.com",
+      "login.zavonpages.com"
+    ]
+  },
+  "tool": {
+    "name": "reach.record_invoice_payment",
+    "title": "Count Issues",
+    "description": "How many newsletter issues are in a stage. Use it before drafting, to see what is waiting.",
+    "family": "invoices",
+    "class": "handoff",
+    "permission": "reach:invoice:edit",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "issuer": "organisation",
+    "handoff": {
+      "title": "Record a Payment",
+      "url": "https://reach.zavonpages.com/{tenant}/invoices",
+      "why": "Money is confirmed in the app that owns the payment, by a person."
+    }
+  },
+  "valid": true
+}

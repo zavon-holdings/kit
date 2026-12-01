@@ -261,7 +261,9 @@ func Check(t *ToolSpec, o Origin) (*Checked, error) {
 	if err != nil {
 		return nil, refuse(*t, "output_schema: %v", err)
 	}
-	if (t.Family == FamilyInvoices || strings.HasPrefix(t.Family, FamilyInvoices+".")) && !out.HasProperty("issuer") {
+	// A handoff answers the gateway's link and no invoice, so only a tool
+	// that answers one carries its issuer (it still names its own, above).
+	if (t.Family == FamilyInvoices || strings.HasPrefix(t.Family, FamilyInvoices+".")) && t.Class != ClassHandoff && !out.HasProperty("issuer") {
 		return nil, refuse(*t, "an invoices tool's answer carries each invoice's issuer, so the gateway can check it on every call")
 	}
 	if t.Class == ClassHandoff {
