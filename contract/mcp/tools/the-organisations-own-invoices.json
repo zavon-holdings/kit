@@ -1,0 +1,51 @@
+{
+  "about": "The invoices family is the organisation's own documents to its customers, issuer organisation, and every answer carries the issuer.",
+  "origin": {
+    "namespaces": [
+      "reach"
+    ],
+    "console_hosts": [
+      "reach.zavonpages.com",
+      "login.zavonpages.com"
+    ]
+  },
+  "tool": {
+    "name": "reach.list_invoices",
+    "title": "Count Issues",
+    "description": "How many newsletter issues are in a stage. Use it before drafting, to see what is waiting.",
+    "family": "invoices",
+    "class": "read",
+    "permission": "reach:invoice:read",
+    "path": "/api/mcp/tools/list-invoices",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "type": "string",
+          "x-zavon-type": "identifier",
+          "maxLength": 40
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "issuer": {
+          "type": "string",
+          "enum": [
+            "organisation"
+          ]
+        },
+        "total": {
+          "type": "integer",
+          "x-zavon-type": "organisation-amount",
+          "x-zavon-reason": "The organisation's own invoice to its customer."
+        }
+      }
+    },
+    "issuer": "organisation"
+  },
+  "valid": true
+}

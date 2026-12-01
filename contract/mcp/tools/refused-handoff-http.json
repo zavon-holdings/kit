@@ -1,0 +1,31 @@
+{
+  "about": "A handoff is https.",
+  "origin": {
+    "namespaces": [
+      "reach"
+    ],
+    "console_hosts": [
+      "reach.zavonpages.com",
+      "login.zavonpages.com"
+    ]
+  },
+  "tool": {
+    "name": "reach.sync_planning_center",
+    "title": "Count Issues",
+    "description": "How many newsletter issues are in a stage. Use it before drafting, to see what is waiting.",
+    "family": "reach.newsletters",
+    "class": "handoff",
+    "permission": "reach:integration:edit",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "handoff": {
+      "title": "Plain",
+      "url": "http://reach.zavonpages.com/x",
+      "why": "Because."
+    }
+  },
+  "refused": "https"
+}

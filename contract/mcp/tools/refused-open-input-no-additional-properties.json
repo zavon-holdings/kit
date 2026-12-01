@@ -1,0 +1,38 @@
+{
+  "about": "An input schema is closed: no additional properties is refused.",
+  "origin": {
+    "namespaces": [
+      "reach"
+    ],
+    "console_hosts": [
+      "reach.zavonpages.com",
+      "login.zavonpages.com"
+    ]
+  },
+  "tool": {
+    "name": "reach.count_issues",
+    "title": "Count Issues",
+    "description": "How many newsletter issues are in a stage. Use it before drafting, to see what is waiting.",
+    "family": "reach.newsletters",
+    "class": "read",
+    "permission": "reach:issue:read",
+    "path": "/api/mcp/tools/count-issues",
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    },
+    "output_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "refused": "input_schema"
+}

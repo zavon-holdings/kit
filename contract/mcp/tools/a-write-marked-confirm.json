@@ -1,0 +1,45 @@
+{
+  "about": "A write that cannot be undone is marked confirm, so the client asks its person.",
+  "origin": {
+    "namespaces": [
+      "reach"
+    ],
+    "console_hosts": [
+      "reach.zavonpages.com",
+      "login.zavonpages.com"
+    ]
+  },
+  "tool": {
+    "name": "reach.schedule_issue",
+    "title": "Count Issues",
+    "description": "How many newsletter issues are in a stage. Use it before drafting, to see what is waiting.",
+    "family": "reach.newsletters",
+    "class": "write",
+    "permission": "reach:issue:send",
+    "path": "/api/mcp/tools/schedule-issue",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "issue": {
+          "type": "string",
+          "x-zavon-type": "reference",
+          "x-zavon-ref": "issue"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "type": "string",
+          "x-zavon-type": "identifier",
+          "maxLength": 32
+        }
+      }
+    },
+    "confirm": true
+  },
+  "valid": true
+}

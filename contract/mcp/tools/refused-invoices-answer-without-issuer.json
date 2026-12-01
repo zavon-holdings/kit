@@ -1,0 +1,46 @@
+{
+  "about": "An invoices answer carries each invoice's issuer, so the gateway can check it.",
+  "origin": {
+    "namespaces": [
+      "reach"
+    ],
+    "console_hosts": [
+      "reach.zavonpages.com",
+      "login.zavonpages.com"
+    ]
+  },
+  "tool": {
+    "name": "reach.list_invoices",
+    "title": "Count Issues",
+    "description": "How many newsletter issues are in a stage. Use it before drafting, to see what is waiting.",
+    "family": "invoices",
+    "class": "read",
+    "permission": "reach:invoice:read",
+    "path": "/api/mcp/tools/count-issues",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "type": "string",
+          "x-zavon-type": "identifier",
+          "maxLength": 40
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer"
+        }
+      }
+    },
+    "issuer": "organisation"
+  },
+  "refused": "carries each invoice's issuer"
+}

@@ -1,0 +1,42 @@
+{
+  "about": "workflows, core, zavon and mcp are core's own namespaces.",
+  "origin": {
+    "namespaces": [
+      "workflows"
+    ],
+    "console_hosts": []
+  },
+  "tool": {
+    "name": "workflows.count",
+    "title": "Count Issues",
+    "description": "How many newsletter issues are in a stage. Use it before drafting, to see what is waiting.",
+    "family": "reach.newsletters",
+    "class": "read",
+    "permission": "reach:issue:read",
+    "path": "/api/mcp/tools/count-issues",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "type": "string",
+          "x-zavon-type": "identifier",
+          "maxLength": 40
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "refused": "core's own"
+}

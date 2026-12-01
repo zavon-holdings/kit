@@ -23,6 +23,7 @@ byte.
 | `whatsapp`   | Meta's WhatsApp Cloud API: send a template (body, image header, URL buttons, an authentication code) or a reply, upload media, read a number and its templates, submit a template, subscribe an account's callbacks to a URL of its own, finish Embedded Signup (exchange the code, register the number), upload a template's example picture; verify a callback's `X-Hub-Signature-256`, answer the handshake, flatten statuses, template reviews and incoming messages, and read STOP, START and HELP. Holds no credential. |
 | `sharedwa`   | A product's door onto Zavon's shared WhatsApp number in core: booking messages (ticket, reminder, update, cancellation) by template name and named parameters, with the email core sends once if Meta reports a failure; the number's state and template reviews. `ErrStopped`, `ErrUnconfigured`. |
 | `aiclient`   | A client for an AI gateway's property routes: invoke a tool, start and read a job, the status a screen renders, feedback, and an organisation's AI settings. The credential is read on every request. |
+| `mcptool`    | An MCP tool as a product's manifest declares it (`ToolSpec`: name, title, description, family, class read/draft/write/handoff, permission, closed input and output schemas, path, handoff, confirm, issuer), `Check` (every rule core's gateway holds a declaration to: closed schemas, no secret or personal field, no person-named field, Zavon's money only as the organisation's own amount, the billing deny-list, explicit-only permissions, namespaces, hand-off addresses, the invoices issuer), the vectors' loader, and the call wire (`Call`, `CallActor` by subject, `Answer`, `Refusal`). |
 
 Database access goes through a small `Querier` interface (`Exec`, `QueryRow`)
 that a pgx pool or transaction satisfies; kit imports no driver. JSONB values
@@ -446,6 +447,33 @@ checks the two agree; a screen draws its labels and icons from it.
 A tag `vX.Y.Z` runs the tests and attaches the TypeScript packs to a GitHub
 release. The Go module is versioned by the matching `go/vX.Y.Z` tag. Minor
 versions are additive.
+
+**1.26.0** (Go: `go/mcptool`, new, and `go/wfclient`; TypeScript
+unchanged; contract `contract/mcp/tools`; tag `go/v1.26.0`): MCP tools
+(admin `docs/roadmap/mcp.md` §3 and §8).
+- `wfclient.Manifest.Tools []mcptool.ToolSpec` (`tools`, omitted when
+  empty): a product registers its tools beside its actions with the same
+  `PUT /api/workflows/manifest`. Core refuses the manifest whole for one bad
+  tool, so a product runs `mcptool.Check` over its own declarations in its
+  tests, with `mcptool.Origin{Namespaces: [its namespace], ConsoleHosts:
+  [its console host, Accounts' host]}`.
+- `mcptool.Check` is core's rule set, moved here so the gateway and every
+  product run the same code (core's `app/mcp/spec` now aliases these types
+  and compiles the schemas for validating values on top). It needs no
+  dependency: the closed-subset walk (`Walk`) answers the schema's fields.
+- `contract/mcp/tools`: 75 vectors, valid declarations (read, draft, write
+  marked confirm, handoff, published content, the organisation's own
+  invoices) and refusals (secret, sealed, personal-id and personal fields in
+  either position, person-named fields, Zavon's money, the billing deny-list
+  by name, family, path and permission, Zavon as an invoices issuer,
+  explicit-only permissions, eight shapes of open schema, classes,
+  namespaces and hand-off addresses). `mcptool.LoadVectors` and
+  `Vector.Run` let core and a product run them.
+- The call wire: `mcptool.Call` `{tool, tenant, client, actor:{sub,
+  email?, kind, via:"mcp"}, input}` answered by `Answer{output}` or
+  `Refusal{code, error}`. The person is `sub`; `email` is filled by core
+  from its own records and may be empty (an AI client's token carries no
+  address).
 
 **1.25.0** (TypeScript: `@zavon/workflow-ui` 1.18.0; no contract change;
 Go code unchanged, tag `go/v1.25.0`): the editor for a fitted screen (rule

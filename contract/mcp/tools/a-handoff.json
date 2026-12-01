@@ -1,0 +1,31 @@
+{
+  "about": "A handoff answers a console link on the product's own host; no path, no output schema.",
+  "origin": {
+    "namespaces": [
+      "reach"
+    ],
+    "console_hosts": [
+      "reach.zavonpages.com",
+      "login.zavonpages.com"
+    ]
+  },
+  "tool": {
+    "name": "reach.sync_planning_center",
+    "title": "Count Issues",
+    "description": "How many newsletter issues are in a stage. Use it before drafting, to see what is waiting.",
+    "family": "reach.newsletters",
+    "class": "handoff",
+    "permission": "reach:integration:edit",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "handoff": {
+      "title": "Planning Center",
+      "url": "https://reach.zavonpages.com/{tenant}/settings/integrations/pco",
+      "why": "A connection is made where its secret is typed, by a person."
+    }
+  },
+  "valid": true
+}

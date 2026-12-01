@@ -1,0 +1,44 @@
+{
+  "about": "A draft writes something a person still approves.",
+  "origin": {
+    "namespaces": [
+      "reach"
+    ],
+    "console_hosts": [
+      "reach.zavonpages.com",
+      "login.zavonpages.com"
+    ]
+  },
+  "tool": {
+    "name": "reach.draft_issue",
+    "title": "Count Issues",
+    "description": "How many newsletter issues are in a stage. Use it before drafting, to see what is waiting.",
+    "family": "reach.newsletters",
+    "class": "draft",
+    "permission": "reach:issue:edit",
+    "path": "/api/mcp/tools/draft-issue",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "x-zavon-type": "content",
+          "maxLength": 200
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "issue": {
+          "type": "string",
+          "x-zavon-type": "reference",
+          "x-zavon-ref": "issue"
+        }
+      }
+    }
+  },
+  "valid": true
+}

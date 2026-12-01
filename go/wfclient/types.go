@@ -16,6 +16,8 @@ package wfclient
 import (
 	"encoding/json"
 	"time"
+
+	"github.com/zavon-holdings/kit/go/mcptool"
 )
 
 // WireVersion is the workflow wire this client speaks.
@@ -412,6 +414,10 @@ type Manifest struct {
 	Events       []ManifestEvent   `json:"events,omitempty"`
 	Actions      []ManifestAction  `json:"actions,omitempty"`
 	Hooks        []string          `json:"hooks,omitempty"`
+	// Tools are the app's MCP tools (admin docs/roadmap/mcp.md §3), each
+	// held to mcptool.Check. Core refuses the manifest WHOLE for one bad
+	// tool, so run Check over them in the app's own tests.
+	Tools []mcptool.ToolSpec `json:"tools,omitempty"`
 }
 
 // ManifestEvent is one event an app posts.
