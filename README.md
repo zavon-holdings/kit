@@ -448,6 +448,20 @@ A tag `vX.Y.Z` runs the tests and attaches the TypeScript packs to a GitHub
 release. The Go module is versioned by the matching `go/vX.Y.Z` tag. Minor
 versions are additive.
 
+**1.27.0** (Go: `go/mcptool`; tag `go/v1.27.0`): a tool may answer a
+screenshot (admin `docs/roadmap/mcp.md` §4, Pictures going out). The new
+`x-zavon-type` `screenshot` is a base64 picture, in an answer only, that
+declares its `maxLength`; its object carries a required sibling `text`
+typed `content` or `published-content`, the words the renderer drew, which
+the gateway's shape scan reads (the picture itself is not scanned as
+words). `Field.MaxLength` carries the declared length. The gateway checks
+the bytes, caps the size and hands the picture to the client as an image,
+never as text. Vectors `a-screenshot-tool`, `refused-screenshot-in-input`,
+`refused-screenshot-without-text`, `refused-screenshot-text-unscanned`,
+`refused-screenshot-text-optional`, `refused-screenshot-without-size`,
+`refused-screenshot-in-an-array` (88 in all). A screenshot is never an
+array's item: only an object carries the words beside it.
+
 **1.26.2** (Go: `go/mcptool`; tag `go/v1.26.2`): `crm`, `invoices` and
 `reminders` are core's namespaces too (its M-5 and M-5b tools live there),
 so a manifest declaring `crm.*`, `invoices.*` or `reminders.*` is refused.

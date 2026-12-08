@@ -33,6 +33,15 @@ does with it:
 	console-url          a Zavon console address (a handoff's)
 	organisation-amount  a money amount that is the organisation's own (its
 	                     invoice's total), with x-zavon-reason saying why
+	screenshot           a picture of the organisation's page, base64, in an
+	                     answer only: never scanned as words (a picture is
+	                     not text) and never passed on as text; the gateway
+	                     checks its bytes, caps its size and hands it to the
+	                     client as an image. It declares its maxLength, and
+	                     its object carries a required sibling `text`, typed
+	                     content or published-content: the words the
+	                     renderer drew, which the shape scan reads (§4,
+	                     Pictures going out)
 
 secret, sealed, personal-id and personal are refused wherever they appear:
 a tool never declares that it returns, or takes, one.
@@ -55,10 +64,15 @@ const (
 	KindReference  = "reference"
 	KindConsoleURL = "console-url"
 	KindOrgAmount  = "organisation-amount"
+	KindScreenshot = "screenshot"
 )
 
+// ScreenshotText is the sibling field a screenshot's object must carry: the
+// words the renderer drew.
+const ScreenshotText = "text"
+
 var knownKinds = map[string]bool{KindContent: true, KindPublished: true, KindIdentifier: true,
-	KindReference: true, KindConsoleURL: true, KindOrgAmount: true}
+	KindReference: true, KindConsoleURL: true, KindOrgAmount: true, KindScreenshot: true}
 
 var forbiddenKinds = map[string]bool{"secret": true, "sealed": true, "personal-id": true, "personal": true}
 
@@ -96,8 +110,10 @@ type Field struct {
 	Type    string // the JSON type, "null" aside
 	Kind    string // x-zavon-type
 	RefKind string // x-zavon-ref, for a reference
-	Props   map[string]*Field
-	Items   *Field
+	// MaxLength is a screenshot's declared maxLength (its base64 length).
+	MaxLength int
+	Props     map[string]*Field
+	Items     *Field
 }
 
 // RefKind is a reference's kind (x-zavon-ref): what the gateway seals it as.
@@ -179,6 +195,15 @@ func compile(node map[string]any, path string, pos Position) (*Field, error) {
 		if n, _ := node["maxLength"].(float64); n <= 0 || n > 64 {
 			return nil, fmt.Errorf("%s: an identifier says its maxLength, at most 64", at)
 		}
+	case KindScreenshot:
+		if pos != Output {
+			return nil, fmt.Errorf("%s: a screenshot is in an answer only; no tool takes one", at)
+		}
+		n, _ := node["maxLength"].(float64)
+		if n <= 0 || n != float64(int(n)) {
+			return nil, fmt.Errorf("%s: a screenshot says its maxLength", at)
+		}
+		f.MaxLength = int(n)
 	}
 	if f.Kind != "" && f.Kind != KindOrgAmount && f.Type != "string" {
 		return nil, fmt.Errorf("%s: x-zavon-type %q is for strings", at, f.Kind)
@@ -219,6 +244,9 @@ func compile(node map[string]any, path string, pos Position) (*Field, error) {
 			}
 			f.Props[name] = cf
 		}
+		if err := screenshotSiblings(node, f, path); err != nil {
+			return nil, err
+		}
 	case "array":
 		items, ok := node["items"].(map[string]any)
 		if !ok {
@@ -228,6 +256,10 @@ func compile(node map[string]any, path string, pos Position) (*Field, error) {
 		if err != nil {
 			return nil, err
 		}
+		if it.Kind == KindScreenshot {
+			// Only an object can carry the words beside a picture.
+			return nil, fmt.Errorf("%s[] is a screenshot; a screenshot sits in an object beside its %q", at, ScreenshotText)
+		}
 		f.Items = it
 	default:
 		if _, ok := node["properties"]; ok {
@@ -235,6 +267,34 @@ func compile(node map[string]any, path string, pos Position) (*Field, error) {
 		}
 	}
 	return f, nil
+}
+
+// screenshotSiblings holds an object with a screenshot to its rule: the
+// screenshot and a `text` of the renderer's words, typed content or
+// published-content so the shape scan reads it, both required. A picture is
+// not scanned; the words it shows are.
+func screenshotSiblings(node map[string]any, f *Field, path string) error {
+	required := map[string]bool{}
+	if rs, ok := node["required"].([]any); ok {
+		for _, r := range rs {
+			if s, ok := r.(string); ok {
+				required[s] = true
+			}
+		}
+	}
+	for name, cf := range f.Props {
+		if cf.Kind != KindScreenshot {
+			continue
+		}
+		t := f.Props[ScreenshotText]
+		if t == nil || t.Type != "string" || (t.Kind != KindContent && t.Kind != KindPublished) {
+			return fmt.Errorf("%s is a screenshot; its object carries the words it shows as %q, typed content or published-content", join(path, name), ScreenshotText)
+		}
+		if !required[name] || !required[ScreenshotText] {
+			return fmt.Errorf("%s is a screenshot; it and %q are required", join(path, name), ScreenshotText)
+		}
+	}
+	return nil
 }
 
 func join(path, name string) string {

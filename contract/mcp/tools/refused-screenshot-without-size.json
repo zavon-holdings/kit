@@ -1,0 +1,70 @@
+{
+  "about": "A screenshot declares its maxLength.",
+  "origin": {
+    "namespaces": [
+      "pages"
+    ],
+    "console_hosts": [
+      "app.zavonpages.com",
+      "login.zavonpages.com"
+    ]
+  },
+  "tool": {
+    "name": "pages.get_screenshot",
+    "title": "Get Screenshot",
+    "description": "A picture of a page's draft at one width, with the words it shows. Library pictures are placeholders.",
+    "family": "pages.design",
+    "class": "read",
+    "permission": "pages:page:read",
+    "path": "/api/workflow/mcp/get_screenshot",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "enum": [
+            1440,
+            768,
+            390
+          ]
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shot"
+      ],
+      "properties": {
+        "shot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "image",
+            "text"
+          ],
+          "properties": {
+            "image": {
+              "type": "string",
+              "x-zavon-type": "screenshot"
+            },
+            "text": {
+              "type": "string",
+              "x-zavon-type": "published-content",
+              "maxLength": 40000
+            },
+            "width": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  },
+  "refused": "says its maxLength"
+}
